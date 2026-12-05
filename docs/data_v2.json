@@ -1,6 +1,6 @@
 {
   "schema_version": 3.5,
-  "generated_at": "2026-11-30T10:57:12+01:00",
+  "generated_at": "2026-12-05T13:30:12+01:00",
   "club_name": "Mini Racing Club Palois",
   "source": "SpeedHive Practice 4308",
   "filters": {
@@ -9,13 +9,13 @@
     "tt10_limit": 30.0
   },
   "summary": {
-    "activities_count": 392,
+    "activities_count": 393,
     "pilots_count": 83,
-    "laps_count": 19615,
+    "laps_count": 19618,
     "tracks": {
       "TT1/8": {
-        "laps_count": 19430,
-        "activities_count": 392,
+        "laps_count": 19433,
+        "activities_count": 393,
         "pilots_count": 83
       },
       "TT1/10": {
@@ -6183,6 +6183,17 @@
         "unknown_pilots_count": 1
       },
       {
+        "id": "8723027581",
+        "date_fr": "05/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 3,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
         "id": "8691757216",
         "date_fr": "28/11/2026",
         "tracks": [
@@ -9216,21 +9227,98 @@
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
-      },
-      {
-        "id": "7690424946",
-        "date_fr": "21/04/2026",
-        "tracks": [
-          "TT1/8"
-        ],
-        "laps_count": 1,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
       }
     ]
   },
   "activities": [
+    {
+      "id": "8723027581",
+      "date": "2026-12-05",
+      "date_fr": "05/12/2026",
+      "source_file": "sessions_8723027581.csv",
+      "pilot_count": 1,
+      "laps_count": 3,
+      "best_lap": 36.363,
+      "best_pilot": "PIERRE BOYER",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 3
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "9626492",
+          "pilot_name": "PIERRE BOYER",
+          "pilot_slug": "pierre-boyer-9626492",
+          "laps_count": 3,
+          "best_lap": 36.363,
+          "avg_lap": 37.007,
+          "consistency": 0.557,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 3
+          },
+          "laps": [
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "13:28:10",
+              "lap_no": 1,
+              "lap_time": 37.721,
+              "speed": "24.814 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|1|13:28:10|37.721"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "13:28:47",
+              "lap_no": 2,
+              "lap_time": 36.936,
+              "speed": "25.341 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|2|13:28:47|36.936"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "13:29:24",
+              "lap_no": 3,
+              "lap_time": 36.363,
+              "speed": "25.740 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|3|13:29:24|36.363"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
     {
       "id": "8691757216",
       "date": "2026-11-28",
@@ -321772,6 +321860,23 @@
       "slug": "pierre-boyer-9626492",
       "activities": [
         {
+          "activity_id": "8723027581",
+          "date": "2026-12-05",
+          "date_fr": "05/12/2026",
+          "rank": 1,
+          "laps_count": 3,
+          "best_lap": 36.363,
+          "avg_lap": 37.007,
+          "consistency": 0.557,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 3
+          }
+        },
+        {
           "activity_id": "8518731000",
           "date": "2026-10-25",
           "date_fr": "25/10/2026",
@@ -321859,18 +321964,18 @@
           }
         }
       ],
-      "total_laps": 492,
+      "total_laps": 495,
       "best_lap": 20.049,
       "tracks": [
         "TT1/10",
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 491,
+        "TT1/8": 494,
         "TT1/10": 1
       },
-      "activities_count": 5,
-      "avg_best_lap": 31.375
+      "activities_count": 6,
+      "avg_best_lap": 32.206
     },
     {
       "transponder": "6028027",
