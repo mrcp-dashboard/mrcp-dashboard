@@ -1,6 +1,6 @@
 {
   "schema_version": 3.5,
-  "generated_at": "2026-12-05T15:42:12+01:00",
+  "generated_at": "2026-12-05T15:45:13+01:00",
   "club_name": "Mini Racing Club Palois",
   "source": "SpeedHive Practice 4308",
   "filters": {
@@ -9,13 +9,13 @@
     "tt10_limit": 30.0
   },
   "summary": {
-    "activities_count": 393,
+    "activities_count": 394,
     "pilots_count": 83,
-    "laps_count": 19646,
+    "laps_count": 19654,
     "tracks": {
       "TT1/8": {
-        "laps_count": 19461,
-        "activities_count": 393,
+        "laps_count": 19469,
+        "activities_count": 394,
         "pilots_count": 83
       },
       "TT1/10": {
@@ -35,7 +35,7 @@
     "most_active": {
       "pilot": "GREGOIRE BARROSO",
       "transponder": "8046737",
-      "laps": 1720,
+      "laps": 1723,
       "slug": "gregoire-barroso-8046737"
     }
   },
@@ -6183,12 +6183,23 @@
         "unknown_pilots_count": 1
       },
       {
+        "id": "8723906899",
+        "date_fr": "05/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 3,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
         "id": "8723027581",
         "date_fr": "05/12/2026",
         "tracks": [
           "TT1/8"
         ],
-        "laps_count": 31,
+        "laps_count": 36,
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
@@ -9216,28 +9227,105 @@
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
-      },
-      {
-        "id": "7690562517",
-        "date_fr": "21/04/2026",
-        "tracks": [
-          "TT1/8"
-        ],
-        "laps_count": 29,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
       }
     ]
   },
   "activities": [
+    {
+      "id": "8723906899",
+      "date": "2026-12-05",
+      "date_fr": "05/12/2026",
+      "source_file": "sessions_8723906899.csv",
+      "pilot_count": 1,
+      "laps_count": 3,
+      "best_lap": 35.773,
+      "best_pilot": "GREGOIRE BARROSO",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 3
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "8046737",
+          "pilot_name": "GREGOIRE BARROSO",
+          "pilot_slug": "gregoire-barroso-8046737",
+          "laps_count": 3,
+          "best_lap": 35.773,
+          "avg_lap": 41.02,
+          "consistency": 7.362,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 3
+          },
+          "laps": [
+            {
+              "activity_id": "8723906899",
+              "transponder": "8046737",
+              "raw_transponder": "8046737",
+              "pilot_name": "GREGOIRE BARROSO",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:43:00",
+              "lap_no": 1,
+              "lap_time": 51.431,
+              "speed": "18.199 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723906899|8046737|1|15:43:00|51.431"
+            },
+            {
+              "activity_id": "8723906899",
+              "transponder": "8046737",
+              "raw_transponder": "8046737",
+              "pilot_name": "GREGOIRE BARROSO",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:43:51",
+              "lap_no": 2,
+              "lap_time": 35.773,
+              "speed": "26.165 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723906899|8046737|2|15:43:51|35.773"
+            },
+            {
+              "activity_id": "8723906899",
+              "transponder": "8046737",
+              "raw_transponder": "8046737",
+              "pilot_name": "GREGOIRE BARROSO",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:44:27",
+              "lap_no": 3,
+              "lap_time": 35.855,
+              "speed": "26.105 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723906899|8046737|3|15:44:27|35.855"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
     {
       "id": "8723027581",
       "date": "2026-12-05",
       "date_fr": "05/12/2026",
       "source_file": "sessions_8723027581.csv",
       "pilot_count": 1,
-      "laps_count": 31,
+      "laps_count": 36,
       "best_lap": 34.961,
       "best_pilot": "PIERRE BOYER",
       "tracks": [
@@ -9245,7 +9333,7 @@
       ],
       "track": "TT1/8",
       "track_counts": {
-        "TT1/8": 31
+        "TT1/8": 36
       },
       "quality_score": 100,
       "suspicious_laps_count": 0,
@@ -9255,16 +9343,16 @@
           "transponder": "9626492",
           "pilot_name": "PIERRE BOYER",
           "pilot_slug": "pierre-boyer-9626492",
-          "laps_count": 31,
+          "laps_count": 36,
           "best_lap": 34.961,
-          "avg_lap": 37.171,
-          "consistency": 1.328,
+          "avg_lap": 37.251,
+          "consistency": 1.624,
           "tracks": [
             "TT1/8"
           ],
           "track": "TT1/8",
           "track_counts": {
-            "TT1/8": 31
+            "TT1/8": 36
           },
           "laps": [
             {
@@ -9731,6 +9819,81 @@
               "track": "TT1/8",
               "base_track": "TT1/8",
               "lap_id": "8723027581|9626492|2|15:41:10|36.814"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:41:47",
+              "lap_no": 3,
+              "lap_time": 36.209,
+              "speed": "25.850 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|3|15:41:47|36.209"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:42:23",
+              "lap_no": 4,
+              "lap_time": 36.406,
+              "speed": "25.710 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|4|15:42:23|36.406"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:42:59",
+              "lap_no": 5,
+              "lap_time": 43.221,
+              "speed": "21.656 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|5|15:42:59|43.221"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:43:43",
+              "lap_no": 6,
+              "lap_time": 37.273,
+              "speed": "25.112 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|6|15:43:43|37.273"
+            },
+            {
+              "activity_id": "8723027581",
+              "transponder": "9626492",
+              "raw_transponder": "9626492",
+              "pilot_name": "PIERRE BOYER",
+              "date": "2026-12-05",
+              "date_fr": "05/12/2026",
+              "start_time": "15:44:20",
+              "lap_no": 7,
+              "lap_time": 35.607,
+              "speed": "26.287 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8723027581|9626492|7|15:44:20|35.607"
             }
           ],
           "rank": 1,
@@ -322284,16 +322447,16 @@
           "date": "2026-12-05",
           "date_fr": "05/12/2026",
           "rank": 1,
-          "laps_count": 31,
+          "laps_count": 36,
           "best_lap": 34.961,
-          "avg_lap": 37.171,
-          "consistency": 1.328,
+          "avg_lap": 37.251,
+          "consistency": 1.624,
           "tracks": [
             "TT1/8"
           ],
           "track": "TT1/8",
           "track_counts": {
-            "TT1/8": 31
+            "TT1/8": 36
           }
         },
         {
@@ -322384,14 +322547,14 @@
           }
         }
       ],
-      "total_laps": 523,
+      "total_laps": 528,
       "best_lap": 20.049,
       "tracks": [
         "TT1/10",
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 522,
+        "TT1/8": 527,
         "TT1/10": 1
       },
       "activities_count": 6,
@@ -324159,6 +324322,23 @@
       "slug": "gregoire-barroso-8046737",
       "activities": [
         {
+          "activity_id": "8723906899",
+          "date": "2026-12-05",
+          "date_fr": "05/12/2026",
+          "rank": 1,
+          "laps_count": 3,
+          "best_lap": 35.773,
+          "avg_lap": 41.02,
+          "consistency": 7.362,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 3
+          }
+        },
+        {
           "activity_id": "8662469301",
           "date": "2026-11-21",
           "date_fr": "21/11/2026",
@@ -324788,16 +324968,16 @@
           }
         }
       ],
-      "total_laps": 1720,
+      "total_laps": 1723,
       "best_lap": 31.688,
       "tracks": [
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 1720
+        "TT1/8": 1723
       },
-      "activities_count": 37,
-      "avg_best_lap": 33.159
+      "activities_count": 38,
+      "avg_best_lap": 33.228
     },
     {
       "transponder": "3517113",
