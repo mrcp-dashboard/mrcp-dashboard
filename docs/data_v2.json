@@ -1,6 +1,6 @@
 {
   "schema_version": 3.5,
-  "generated_at": "2026-12-05T17:51:12+01:00",
+  "generated_at": "2026-12-06T13:54:17+01:00",
   "club_name": "Mini Racing Club Palois",
   "source": "SpeedHive Practice 4308",
   "filters": {
@@ -9,13 +9,13 @@
     "tt10_limit": 30.0
   },
   "summary": {
-    "activities_count": 394,
+    "activities_count": 395,
     "pilots_count": 83,
-    "laps_count": 19734,
+    "laps_count": 19735,
     "tracks": {
       "TT1/8": {
-        "laps_count": 19549,
-        "activities_count": 394,
+        "laps_count": 19550,
+        "activities_count": 395,
         "pilots_count": 83
       },
       "TT1/10": {
@@ -6183,6 +6183,17 @@
         "unknown_pilots_count": 1
       },
       {
+        "id": "8729407417",
+        "date_fr": "06/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 1,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
         "id": "8723906899",
         "date_fr": "05/12/2026",
         "tracks": [
@@ -9216,21 +9227,68 @@
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
-      },
-      {
-        "id": "7693119606",
-        "date_fr": "22/04/2026",
-        "tracks": [
-          "TT1/8"
-        ],
-        "laps_count": 5,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
       }
     ]
   },
   "activities": [
+    {
+      "id": "8729407417",
+      "date": "2026-12-06",
+      "date_fr": "06/12/2026",
+      "source_file": "sessions_8729407417.csv",
+      "pilot_count": 1,
+      "laps_count": 1,
+      "best_lap": 44.983,
+      "best_pilot": "LODOIS DE MAROLLES",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 1
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "3094558",
+          "pilot_name": "LODOIS DE MAROLLES",
+          "pilot_slug": "lodois-de-marolles-3094558",
+          "laps_count": 1,
+          "best_lap": 44.983,
+          "avg_lap": 44.983,
+          "consistency": 0,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 1
+          },
+          "laps": [
+            {
+              "activity_id": "8729407417",
+              "transponder": "3094558",
+              "raw_transponder": "3094558",
+              "pilot_name": "LODOIS DE MAROLLES",
+              "date": "2026-12-06",
+              "date_fr": "06/12/2026",
+              "start_time": "13:53:11",
+              "lap_no": 1,
+              "lap_time": 44.983,
+              "speed": "20.808 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8729407417|3094558|1|13:53:11|44.983"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
     {
       "id": "8723906899",
       "date": "2026-12-05",
@@ -328293,6 +328351,23 @@
       "slug": "lodois-de-marolles-3094558",
       "activities": [
         {
+          "activity_id": "8729407417",
+          "date": "2026-12-06",
+          "date_fr": "06/12/2026",
+          "rank": 1,
+          "laps_count": 1,
+          "best_lap": 44.983,
+          "avg_lap": 44.983,
+          "consistency": 0,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 1
+          }
+        },
+        {
           "activity_id": "8593599162",
           "date": "2026-11-08",
           "date_fr": "08/11/2026",
@@ -328344,16 +328419,16 @@
           }
         }
       ],
-      "total_laps": 176,
+      "total_laps": 177,
       "best_lap": 34.583,
       "tracks": [
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 176
+        "TT1/8": 177
       },
-      "activities_count": 3,
-      "avg_best_lap": 37.068
+      "activities_count": 4,
+      "avg_best_lap": 39.047
     },
     {
       "transponder": "3523441",
