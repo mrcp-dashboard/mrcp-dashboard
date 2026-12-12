@@ -1,6 +1,6 @@
 {
   "schema_version": 3.5,
-  "generated_at": "2026-12-12T03:18:06+01:00",
+  "generated_at": "2026-12-12T15:36:06+01:00",
   "club_name": "Mini Racing Club Palois",
   "source": "SpeedHive Practice 4308",
   "filters": {
@@ -9,13 +9,13 @@
     "tt10_limit": 30.0
   },
   "summary": {
-    "activities_count": 395,
+    "activities_count": 396,
     "pilots_count": 83,
-    "laps_count": 19800,
+    "laps_count": 19801,
     "tracks": {
       "TT1/8": {
-        "laps_count": 19615,
-        "activities_count": 395,
+        "laps_count": 19616,
+        "activities_count": 396,
         "pilots_count": 83
       },
       "TT1/10": {
@@ -6183,6 +6183,17 @@
         "unknown_pilots_count": 1
       },
       {
+        "id": "8757398698",
+        "date_fr": "12/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 1,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
         "id": "8729407417",
         "date_fr": "06/12/2026",
         "tracks": [
@@ -9216,21 +9227,68 @@
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
-      },
-      {
-        "id": "7694899914",
-        "date_fr": "23/04/2026",
-        "tracks": [
-          "TT1/8"
-        ],
-        "laps_count": 54,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
       }
     ]
   },
   "activities": [
+    {
+      "id": "8757398698",
+      "date": "2026-12-12",
+      "date_fr": "12/12/2026",
+      "source_file": "sessions_8757398698.csv",
+      "pilot_count": 1,
+      "laps_count": 1,
+      "best_lap": 44.367,
+      "best_pilot": "OLIVIER SAUX",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 1
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "7264035",
+          "pilot_name": "OLIVIER SAUX",
+          "pilot_slug": "olivier-saux-7264035",
+          "laps_count": 1,
+          "best_lap": 44.367,
+          "avg_lap": 44.367,
+          "consistency": 0,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 1
+          },
+          "laps": [
+            {
+              "activity_id": "8757398698",
+              "transponder": "7264035",
+              "raw_transponder": "7264035",
+              "pilot_name": "OLIVIER SAUX",
+              "date": "2026-12-12",
+              "date_fr": "12/12/2026",
+              "start_time": "15:33:57",
+              "lap_no": 1,
+              "lap_time": 44.367,
+              "speed": "21.097 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8757398698|7264035|1|15:33:57|44.367"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
     {
       "id": "8729407417",
       "date": "2026-12-06",
@@ -324069,6 +324127,23 @@
       "slug": "olivier-saux-7264035",
       "activities": [
         {
+          "activity_id": "8757398698",
+          "date": "2026-12-12",
+          "date_fr": "12/12/2026",
+          "rank": 1,
+          "laps_count": 1,
+          "best_lap": 44.367,
+          "avg_lap": 44.367,
+          "consistency": 0,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 1
+          }
+        },
+        {
           "activity_id": "8691757216",
           "date": "2026-11-28",
           "date_fr": "28/11/2026",
@@ -324534,18 +324609,18 @@
           }
         }
       ],
-      "total_laps": 606,
+      "total_laps": 607,
       "best_lap": 17.222,
       "tracks": [
         "TT1/10",
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 603,
+        "TT1/8": 604,
         "TT1/10": 3
       },
-      "activities_count": 27,
-      "avg_best_lap": 34.029
+      "activities_count": 28,
+      "avg_best_lap": 34.398
     },
     {
       "transponder": "2221691",
