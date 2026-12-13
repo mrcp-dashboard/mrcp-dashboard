@@ -1,6 +1,6 @@
 {
   "schema_version": 3.5,
-  "generated_at": "2026-12-13T15:09:17+01:00",
+  "generated_at": "2026-12-13T15:24:12+01:00",
   "club_name": "Mini Racing Club Palois",
   "source": "SpeedHive Practice 4308",
   "filters": {
@@ -9,13 +9,13 @@
     "tt10_limit": 30.0
   },
   "summary": {
-    "activities_count": 398,
+    "activities_count": 400,
     "pilots_count": 83,
-    "laps_count": 19884,
+    "laps_count": 19892,
     "tracks": {
       "TT1/8": {
-        "laps_count": 19699,
-        "activities_count": 398,
+        "laps_count": 19707,
+        "activities_count": 400,
         "pilots_count": 83
       },
       "TT1/10": {
@@ -6183,6 +6183,28 @@
         "unknown_pilots_count": 1
       },
       {
+        "id": "8765308057",
+        "date_fr": "13/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 4,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
+        "id": "8765262985",
+        "date_fr": "13/12/2026",
+        "tracks": [
+          "TT1/8"
+        ],
+        "laps_count": 4,
+        "quality_score": 100,
+        "suspicious_laps_count": 0,
+        "unknown_pilots_count": 0
+      },
+      {
         "id": "8765180218",
         "date_fr": "13/12/2026",
         "tracks": [
@@ -9204,33 +9226,216 @@
         "quality_score": 100,
         "suspicious_laps_count": 0,
         "unknown_pilots_count": 0
-      },
-      {
-        "id": "7716464445",
-        "date_fr": "26/04/2026",
-        "tracks": [
-          "TT1/10",
-          "TT1/8"
-        ],
-        "laps_count": 124,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
-      },
-      {
-        "id": "7710823167",
-        "date_fr": "25/04/2026",
-        "tracks": [
-          "TT1/8"
-        ],
-        "laps_count": 9,
-        "quality_score": 100,
-        "suspicious_laps_count": 0,
-        "unknown_pilots_count": 0
       }
     ]
   },
   "activities": [
+    {
+      "id": "8765308057",
+      "date": "2026-12-13",
+      "date_fr": "13/12/2026",
+      "source_file": "sessions_8765308057.csv",
+      "pilot_count": 1,
+      "laps_count": 4,
+      "best_lap": 40.772,
+      "best_pilot": "OLIVIER SAUX",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 4
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "7264035",
+          "pilot_name": "OLIVIER SAUX",
+          "pilot_slug": "olivier-saux-7264035",
+          "laps_count": 4,
+          "best_lap": 40.772,
+          "avg_lap": 42.197,
+          "consistency": 1.473,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 4
+          },
+          "laps": [
+            {
+              "activity_id": "8765308057",
+              "transponder": "7264035",
+              "raw_transponder": "7264035",
+              "pilot_name": "OLIVIER SAUX",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:20:38",
+              "lap_no": 1,
+              "lap_time": 40.772,
+              "speed": "22.957 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765308057|7264035|1|15:20:38|40.772"
+            },
+            {
+              "activity_id": "8765308057",
+              "transponder": "7264035",
+              "raw_transponder": "7264035",
+              "pilot_name": "OLIVIER SAUX",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:21:18",
+              "lap_no": 2,
+              "lap_time": 42.102,
+              "speed": "22.232 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765308057|7264035|2|15:21:18|42.102"
+            },
+            {
+              "activity_id": "8765308057",
+              "transponder": "7264035",
+              "raw_transponder": "7264035",
+              "pilot_name": "OLIVIER SAUX",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:22:01",
+              "lap_no": 3,
+              "lap_time": 44.612,
+              "speed": "20.981 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765308057|7264035|3|15:22:01|44.612"
+            },
+            {
+              "activity_id": "8765308057",
+              "transponder": "7264035",
+              "raw_transponder": "7264035",
+              "pilot_name": "OLIVIER SAUX",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:22:45",
+              "lap_no": 4,
+              "lap_time": 41.3,
+              "speed": "22.663 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765308057|7264035|4|15:22:45|41.300"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
+    {
+      "id": "8765262985",
+      "date": "2026-12-13",
+      "date_fr": "13/12/2026",
+      "source_file": "sessions_8765262985.csv",
+      "pilot_count": 1,
+      "laps_count": 4,
+      "best_lap": 40.281,
+      "best_pilot": "LOUIS FOURNIOLS",
+      "tracks": [
+        "TT1/8"
+      ],
+      "track": "TT1/8",
+      "track_counts": {
+        "TT1/8": 4
+      },
+      "quality_score": 100,
+      "suspicious_laps_count": 0,
+      "unknown_pilots_count": 0,
+      "participants": [
+        {
+          "transponder": "3754809",
+          "pilot_name": "LOUIS FOURNIOLS",
+          "pilot_slug": "louis-fourniols-3754809",
+          "laps_count": 4,
+          "best_lap": 40.281,
+          "avg_lap": 42.778,
+          "consistency": 2.485,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 4
+          },
+          "laps": [
+            {
+              "activity_id": "8765262985",
+              "transponder": "3754809",
+              "raw_transponder": "3754809",
+              "pilot_name": "LOUIS FOURNIOLS",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:20:37",
+              "lap_no": 1,
+              "lap_time": 41.647,
+              "speed": "22.475 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765262985|3754809|1|15:20:37|41.647"
+            },
+            {
+              "activity_id": "8765262985",
+              "transponder": "3754809",
+              "raw_transponder": "3754809",
+              "pilot_name": "LOUIS FOURNIOLS",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:21:19",
+              "lap_no": 2,
+              "lap_time": 42.288,
+              "speed": "22.134 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765262985|3754809|2|15:21:19|42.288"
+            },
+            {
+              "activity_id": "8765262985",
+              "transponder": "3754809",
+              "raw_transponder": "3754809",
+              "pilot_name": "LOUIS FOURNIOLS",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:22:01",
+              "lap_no": 3,
+              "lap_time": 46.894,
+              "speed": "19.960 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765262985|3754809|3|15:22:01|46.894"
+            },
+            {
+              "activity_id": "8765262985",
+              "transponder": "3754809",
+              "raw_transponder": "3754809",
+              "pilot_name": "LOUIS FOURNIOLS",
+              "date": "2026-12-13",
+              "date_fr": "13/12/2026",
+              "start_time": "15:22:48",
+              "lap_no": 4,
+              "lap_time": 40.281,
+              "speed": "23.237 km/h",
+              "track": "TT1/8",
+              "base_track": "TT1/8",
+              "lap_id": "8765262985|3754809|4|15:22:48|40.281"
+            }
+          ],
+          "rank": 1,
+          "personal_records_count": 0,
+          "has_personal_record": false
+        }
+      ]
+    },
     {
       "id": "8765180218",
       "date": "2026-12-13",
@@ -325458,6 +325663,23 @@
       "slug": "olivier-saux-7264035",
       "activities": [
         {
+          "activity_id": "8765308057",
+          "date": "2026-12-13",
+          "date_fr": "13/12/2026",
+          "rank": 1,
+          "laps_count": 4,
+          "best_lap": 40.772,
+          "avg_lap": 42.197,
+          "consistency": 1.473,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 4
+          }
+        },
+        {
           "activity_id": "8757398698",
           "date": "2026-12-12",
           "date_fr": "12/12/2026",
@@ -325940,18 +326162,18 @@
           }
         }
       ],
-      "total_laps": 649,
+      "total_laps": 653,
       "best_lap": 17.222,
       "tracks": [
         "TT1/10",
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 646,
+        "TT1/8": 650,
         "TT1/10": 3
       },
-      "activities_count": 28,
-      "avg_best_lap": 34.127
+      "activities_count": 29,
+      "avg_best_lap": 34.356
     },
     {
       "transponder": "2221691",
@@ -331735,6 +331957,23 @@
       "slug": "louis-fourniols-3754809",
       "activities": [
         {
+          "activity_id": "8765262985",
+          "date": "2026-12-13",
+          "date_fr": "13/12/2026",
+          "rank": 1,
+          "laps_count": 4,
+          "best_lap": 40.281,
+          "avg_lap": 42.778,
+          "consistency": 2.485,
+          "tracks": [
+            "TT1/8"
+          ],
+          "track": "TT1/8",
+          "track_counts": {
+            "TT1/8": 4
+          }
+        },
+        {
           "activity_id": "8518721298",
           "date": "2026-10-25",
           "date_fr": "25/10/2026",
@@ -331871,16 +332110,16 @@
           }
         }
       ],
-      "total_laps": 313,
+      "total_laps": 317,
       "best_lap": 35.897,
       "tracks": [
         "TT1/8"
       ],
       "track_counts": {
-        "TT1/8": 313
+        "TT1/8": 317
       },
-      "activities_count": 8,
-      "avg_best_lap": 38.479
+      "activities_count": 9,
+      "avg_best_lap": 38.679
     },
     {
       "transponder": "6108107",
