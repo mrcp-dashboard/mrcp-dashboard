@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=20260528-logo1">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=20260528-logo1">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20260528-logo1">
-  <link rel="stylesheet" href="styles_v2.css?v=20261030-whatsapp1">
+  <link rel="stylesheet" href="styles_v2.css?v=20261218-relook1">
   <link rel="stylesheet" href="mrcp_v66_premium.css?v=20260525-daypilot1">
 </head>
 <body class="theme-green">
@@ -24,18 +24,24 @@
       <div class="brand-sub">DASHBOARD</div>
     </div>
 
+    <!-- data-primary : les 5 liens gardes dans la barre du bas sur telephone,
+         les autres n'apparaissent qu'en ouvrant "Plus". -->
     <nav class="side-nav">
-      <a href="#/" class="nav-link">🏠 <span>Accueil</span></a>
-      <a href="#/mes-chronos" class="nav-link">⏱️ <span>Mes chronos</span></a>
+      <a href="#/" class="nav-link" data-primary="1">🏠 <span>Accueil</span></a>
+      <div class="nav-group">En direct</div>
+      <a href="#/live-timing" class="nav-link" data-primary="1">📡 <span>Live timing</span></a>
       <a href="#/club-today" class="nav-link">📋 <span>Aujourd'hui</span></a>
-      <a href="#/live-timing" class="nav-link">📡 <span>Live timing</span></a>
-      <a href="#/sessions" class="nav-link">🗂️ <span>Sessions</span></a>
-      <a href="#/pilotes" class="nav-link">👥 <span>Pilotes</span></a>
+      <div class="nav-group">Moi</div>
+      <a href="#/mes-chronos" class="nav-link" data-primary="1">⏱️ <span>Mes chronos</span></a>
       <a href="#/comparatif" class="nav-link">⚔️ <span>Comparatif</span></a>
+      <div class="nav-group">Le club</div>
+      <a href="#/sessions" class="nav-link">🗂️ <span>Sessions</span></a>
+      <a href="#/pilotes" class="nav-link" data-primary="1">👥 <span>Pilotes</span></a>
       <a href="#/divisions" class="nav-link">🥇 <span>Divisions</span></a>
       <a href="#/records-club" class="nav-link">📜 <span>Records club</span></a>
       <a href="#/rouleurs" class="nav-link">🏎️ <span>Rouleurs</span></a>
       <a href="#/rythme" class="nav-link">📊 <span>Rythme club</span></a>
+      <button id="navMore" class="nav-link nav-button nav-more" type="button" aria-expanded="false">☰ <span>Plus</span></button>
     </nav>
 
     <nav id="adminNav" class="side-nav admin-nav hidden">
@@ -109,7 +115,7 @@
 <script src="app_v2_core.js?v=20261031-botnum1"></script>
 <script src="app_v2_admin_api.js?v=20260809-split1"></script>
 <script src="app_v2_laps.js?v=20261028-clean2"></script>
-<script src="app_v2_pages_home.js?v=20261030-whatsapp2"></script>
+<script src="app_v2_pages_home.js?v=20261218-relook1"></script>
 <script src="app_v2_pages_lists.js?v=20261028-serie10"></script>
 <script src="app_v2_live.js?v=20260809-split1"></script>
 <script src="app_v2_divisions.js?v=20260819-div1"></script>
@@ -118,18 +124,18 @@
 <script src="app_v2_search.js?v=20260821-search2"></script>
 <script src="app_v2_admin_records.js?v=20260809-split1"></script>
 <script src="app_v2_admin_pilots.js?v=20260823-addchip1"></script>
-<script src="app_v2.js?v=20260821-search1"></script>
+<script src="app_v2.js?v=20261218-relook1"></script>
 <script src="pilot_links_v53.js?v=20260617-compareclean1"></script>
 <div id="mrcp-v55-widgets"></div>
 <script src="mrcp_v55_widgets.js?v=20260608-regularity-track1"></script>
 
-<div style="position:fixed;right:18px;bottom:18px;z-index:99999">
+<div class="floating-link" style="position:fixed;right:18px;bottom:18px;z-index:99999">
   <a href="tv_paddock.html" target="_blank" style="background:#111;color:white;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:bold;box-shadow:0 4px 18px #0008">
     📺 TV Paddock V5.5
   </a>
 </div>
 
-<div data-admin="1" style="position:fixed;left:18px;bottom:18px;z-index:99999">
+<div class="floating-link" data-admin="1" style="position:fixed;left:18px;bottom:18px;z-index:99999">
   <a href="health_check.html" target="_blank" style="background:#00aa77;color:white;padding:12px 18px;border-radius:14px;text-decoration:none;font-weight:bold;box-shadow:0 4px 18px #0008">
     🩺 Health Check
   </a>

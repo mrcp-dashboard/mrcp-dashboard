@@ -1,7 +1,9 @@
 // Extrait de app_v2.js (decoupage modules) - voir docs/DEVELOPMENT.md
 // Navigation/filtres, page d'accueil, podiums, profil pilote complet.
 function updateAdminNav(){var nav=document.getElementById('adminNav');if(nav)nav.classList.toggle('hidden',!state.isAdmin);}
-function setActiveNav(){var hash=location.hash||'#/';document.querySelectorAll('.nav-link').forEach(function(el){el.classList.remove('active');});document.querySelectorAll('.nav-link[href]').forEach(function(el){var href=el.getAttribute('href');if(href===hash||(hash.startsWith(href)&&href!=='#/'))el.classList.add('active');});if(hash==='#/'){var home=document.querySelector('.nav-link[href="#/"]');if(home)home.classList.add('active');}}
+function setActiveNav(){var hash=location.hash||'#/';document.querySelectorAll('.nav-link').forEach(function(el){el.classList.remove('active');});document.querySelectorAll('.nav-link[href]').forEach(function(el){var href=el.getAttribute('href');if(href===hash||(hash.startsWith(href)&&href!=='#/'))el.classList.add('active');});if(hash==='#/'){var home=document.querySelector('.nav-link[href="#/"]');if(home)home.classList.add('active');}closeMobileNav();}
+// Referme le menu "Plus" des qu'on change de page, sinon il reste par-dessus.
+function closeMobileNav(){var sb=document.querySelector('.sidebar');if(sb)sb.classList.remove('nav-open');var more=document.getElementById('navMore');if(more)more.setAttribute('aria-expanded','false');}
 function renderFilters(includePeriod){
   return '<div class="filters"><select id="trackFilter"><option value="all">Toutes pistes</option><option value="TT1/8">TT1/8</option><option value="TT1/10">TT1/10</option></select>' +
     (includePeriod?'<select id="recordPeriodFilter"><option value="day">Journalier</option><option value="week">Semaine</option><option value="month">Mois</option><option value="year">Année</option><option value="total">Total</option></select>':'') +
@@ -90,25 +92,78 @@ function homeRecordBreakersHtml(){
     '<div>'+items+'</div></section>';
 }
 
+function dayLabelFr(key){
+  var p=String(key||'').split('-');
+  if(p.length!==3)return key||'-';
+  var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  if(isNaN(d.getTime()))return key;
+  var s=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  return s.charAt(0).toUpperCase()+s.slice(1);
+}
+
+function kpiHtml(icon,label,value,sub){
+  return '<div class="kpi"><div class="kpi-icon">'+icon+'</div><div><div class="kpi-label">'+escapeHtml(label)+'</div>'+
+    '<div class="kpi-value">'+value+'</div><div class="kpi-label">'+escapeHtml(sub)+'</div></div></div>';
+}
+
+function dayBandHtml(dayKey,dayLaps,dayRows){
+  if(!dayRows.length)return '';
+  var best=dayRows[0];
+  var tracks=Object.keys(dayLaps.reduce(function(acc,l){acc[l._track]=true;return acc;},{})).join(' / ');
+  var meta=dayRows.length+(dayRows.length>1?' pilotes':' pilote')+' · '+dayLaps.length+(dayLaps.length>1?' tours':' tour')+(tracks?' · '+tracks:'');
+  var ranks=['1er','2e','3e'];
+  var pod=dayRows.length>1?'<div class="day-band-pod">'+dayRows.slice(0,3).map(function(r,i){
+    return '<div'+(i===0?' class="first"':'')+'><span class="rank">'+ranks[i]+'</span>'+
+      '<span class="who">'+escapeHtml(r.pilot)+'</span><span class="time">'+fmtTime(r.best)+'</span></div>';
+  }).join('')+'</div>':'';
+  return '<section class="day-band">'+
+    '<div class="day-band-when">'+
+      '<div class="day-band-kicker">'+(dayKey===todayKey()?'Aujourd’hui':'Dernière journée')+'</div>'+
+      '<div class="day-band-day">'+escapeHtml(dayLabelFr(dayKey))+'</div>'+
+      '<div class="day-band-meta">'+escapeHtml(meta)+'</div>'+
+      '<a class="mini-button" href="#/journee?date='+encodeURIComponent(dayKey)+'">Voir la journée</a>'+
+    '</div>'+
+    '<div class="day-band-best"><div class="day-band-lab">Meilleur tour</div>'+
+      '<div class="day-band-val">'+fmtTime(best.best)+'</div>'+
+      '<div class="day-band-who">'+escapeHtml(best.pilot)+'</div></div>'+
+    pod+
+  '</section>';
+}
+
 function home(){
-  var laps=getAllLaps(), sessions=latestActivities(10), pilotsCount=bestByPilot(laps).length, distanceKm=totalDistanceKm(laps);
-  var dayLaps=liveDaySourceLaps(todayKey());
+  var laps=getAllLaps(), sessions=latestActivities(10), bests=bestByPilot(laps);
+  var pilotsCount=bests.length, clubBest=bests[0]||null, distanceKm=totalDistanceKm(laps);
+  // Le bandeau porte sur la derniere journee roulee, pas sur la date du jour :
+  // hors dimanche, l'accueil n'affichait que des zeros et un podium de tirets.
+  var dayKey=dateKeyFromValue((latestActivities(1)[0]||{}).date)||todayKey();
+  var dayLaps=liveDaySourceLaps(dayKey);
   var dayRows=liveDayRows(dayLaps);
-  var dayBest=dayRows[0]||null;
-  var dayBest18=liveDayRows(dayLaps.filter(function(l){return l._track==='TT1/8';}))[0]||null;
-  var dayBest10=liveDayRows(dayLaps.filter(function(l){return l._track==='TT1/10';}))[0]||null;
   var sessionRows=sessions.map(function(a){
     var tracks=Object.keys(a.tracks).join(' / ')||'-';
     var pilot=a.bestPilot||('Inconnu #'+(a.bestTransponder||''));
     var pilotLabel=a.bestPilot||a.bestTransponder||'Pilote inconnu';
+    var pilotCount=Object.keys(a.pilots).length;
     var href='#/pilote-session/'+encodeURIComponent(pilot)+'/'+encodeURIComponent(a.key);
     return '<a class="activity-row session-home-row session-home-link" href="'+href+'">' +
       '<div class="activity-date">'+escapeHtml(a.date||a.name)+'</div>' +
-      '<div><div class="activity-track">'+escapeHtml(pilotLabel)+'</div><div class="activity-sub">'+escapeHtml(tracks)+' · '+a.laps+' tours · '+Object.keys(a.pilots).length+' pilotes</div></div>' +
+      '<div><div class="activity-track">'+escapeHtml(pilotLabel)+'</div><div class="activity-sub">'+escapeHtml(tracks)+' · '+a.laps+(a.laps>1?' tours':' tour')+' · '+pilotCount+(pilotCount>1?' pilotes':' pilote')+'</div></div>' +
       '<div><strong>'+fmtTimeS(a.best)+'</strong><div class="activity-sub">best</div></div>' +
     '</a>';
   }).join('');
-  app.innerHTML='<section class="hero-dashboard"><div class="hero-card"><h1>Dashboard MRCP</h1><p>Chronos, records, podiums et progression personnelle.</p><div class="hero-actions"><a href="#/sessions" class="btn-primary">Sessions</a><a href="#/journee?date='+todayKey()+'" class="btn-secondary">Vue journée</a></div></div><div class="card kpi-card"><h2>Chiffres clés</h2><div class="kpi-grid"><div class="kpi"><div class="kpi-icon">👥</div><div><div class="kpi-label">Pilotes</div><div class="kpi-value">'+pilotsCount+'</div><div class="kpi-label">inscrits</div></div></div><div class="kpi"><div class="kpi-icon">⏱️</div><div><div class="kpi-label">Tours</div><div class="kpi-value">'+laps.length.toLocaleString('fr-FR')+'</div><div class="kpi-label">enregistrés</div></div></div><div class="kpi"><div class="kpi-icon">📍</div><div><div class="kpi-label">Kilomètres</div><div class="kpi-value">'+fmtKm(distanceKm)+'</div><div class="kpi-label">estimés</div></div></div><div class="kpi"><div class="kpi-icon">📋</div><div><div class="kpi-label">Tours aujourd hui</div><div class="kpi-value">'+dayLaps.length.toLocaleString('fr-FR')+'</div><div class="kpi-label">'+escapeHtml(todayKey())+'</div></div></div><div class="kpi"><div class="kpi-icon">👤</div><div><div class="kpi-label">Pilotes jour</div><div class="kpi-value">'+dayRows.length+'</div><div class="kpi-label">actifs</div></div></div><div class="kpi"><div class="kpi-icon">⚡</div><div><div class="kpi-label">Best jour</div><div class="kpi-value">'+fmtTime(dayBest&&dayBest.best)+'</div><div class="kpi-label">'+escapeHtml(dayBest?dayBest.pilot:'-')+'</div></div></div></div></div></section><section class="dashboard-grid home-dashboard-grid"><div class="card home-sessions-card"><div class="panel-title"><h2>📅 10 dernières sessions</h2><a class="mini-button" href="#/sessions">Voir tout</a></div><div>'+(sessionRows||'<p class="small">Aucune session trouvée.</p>')+'</div></div><div class="card"><div class="panel-title"><h2>🏁 Records du jour</h2><a class="mini-button" href="#/journee?date='+todayKey()+'">Voir journée</a></div><div class="day-record-grid"><div><span class="badge">TT1/8</span><strong>'+fmtTimeS(dayBest18&&dayBest18.best)+'</strong><small>'+escapeHtml(dayBest18?dayBest18.pilot:'-')+'</small></div><div><span class="badge">TT1/10</span><strong>'+fmtTimeS(dayBest10&&dayBest10.best)+'</strong><small>'+escapeHtml(dayBest10?dayBest10.pilot:'-')+'</small></div></div>'+homePodiumsHtml()+'</div></section>'+homeRecordBreakersHtml();
+  app.innerHTML=dayBandHtml(dayKey,dayLaps,dayRows)+
+    '<section class="card kpi-card"><div class="kpi-grid">'+
+      kpiHtml('👥','Pilotes',pilotsCount,'inscrits')+
+      kpiHtml('⏱️','Tours',laps.length.toLocaleString('fr-FR'),'chronométrés')+
+      kpiHtml('📍','Kilomètres',fmtKm(distanceKm),'estimés')+
+      kpiHtml('🏆','Record club',fmtTime(clubBest&&clubBest._time),clubBest?clubBest._pilot:'-')+
+    '</div></section>'+
+    '<section class="dashboard-grid home-dashboard-grid">'+
+      '<div class="card home-sessions-card"><div class="panel-title"><h2>📅 10 dernières sessions</h2>'+
+        '<a class="mini-button" href="#/sessions">Voir tout</a></div>'+
+        '<div>'+(sessionRows||'<p class="small">Aucune session trouvée.</p>')+'</div></div>'+
+      '<div class="card"><div class="panel-title"><h2>🏁 Podiums du club</h2>'+
+        '<a class="mini-button" href="#/records-club">Voir tout</a></div>'+homePodiumsHtml()+'</div>'+
+    '</section>'+homeRecordBreakersHtml();
 }
 
 function sessionPaceBlocksHtml(laps){

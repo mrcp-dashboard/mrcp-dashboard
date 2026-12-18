@@ -51,25 +51,26 @@ body::before{
   border-right:1px solid var(--line);backdrop-filter:blur(18px);display:flex;flex-direction:column;min-width:0;z-index:5
 }
 
-.brand{margin:0 0 18px;padding:4px 4px 12px}
-.brand-main{
-  font-size:42px;line-height:.86;font-weight:1000;letter-spacing:2px;font-style:italic;color:#f4fbff;
-  text-shadow:0 0 12px rgba(0,132,255,.9),3px 3px 0 #0b53d8
-}
-.brand-sub{margin-top:6px;color:#ff6b6b;font-size:17px;font-weight:900;font-style:italic;letter-spacing:1.5px}
+.brand{margin:0 0 14px;padding:4px 4px 10px}
+.brand-main{font-size:34px;line-height:1;font-weight:800;letter-spacing:3px;color:#f4fbff}
+.brand-main::first-letter{color:var(--text)}
+.brand-sub{margin-top:5px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
 
-.side-nav{display:flex;flex-direction:column;gap:8px}
+.side-nav{display:flex;flex-direction:column;gap:3px}
+/* Les 11 pages rangees en familles : une liste plate obligeait a tout lire. */
+.nav-group{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#6d8395;font-weight:700;margin:12px 10px 4px}
 .admin-nav{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .nav-link{
-  width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:12px;background:rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.08);color:#f8fbff;text-decoration:none;font-size:15px;font-weight:800;cursor:pointer;min-width:0
+  width:100%;display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:9px;background:none;
+  border:1px solid transparent;color:#c9dae6;text-decoration:none;font-size:14px;font-weight:500;cursor:pointer;min-width:0
 }
 .nav-link span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-button{font:inherit;text-align:left}
-.nav-link:hover,.nav-link.active{
-  background:linear-gradient(135deg, var(--green), var(--blue));
-  box-shadow:0 12px 30px rgba(62,230,111,.24),0 6px 22px rgba(18,164,255,.18);border-color:rgba(255,255,255,.18)
+.nav-link:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.nav-link.active{
+  background:rgba(62,230,111,.13);color:var(--green);font-weight:700;box-shadow:inset 2px 0 0 var(--green)
 }
+.nav-more{display:none}
 .sidebar-footer{margin-top:auto;padding:14px 8px;border-top:1px solid var(--line);color:var(--muted)}
 .sidebar-footer .flag{font-size:24px}.sidebar-footer strong{display:block;color:var(--text);margin:6px 0}.sidebar-footer small{display:block;line-height:1.45}
 
@@ -89,11 +90,31 @@ main{max-width:1500px;margin:auto}
   backdrop-filter:blur(18px);margin-bottom:20px
 }
 .card h2,.card h3{margin-top:0}
-.hero-dashboard{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;min-height:0;margin-bottom:16px}
-.hero-card{padding:24px 24px;border-radius:18px;background:linear-gradient(105deg, rgba(6,52,48,.76), rgba(3,17,32,.86));border:1px solid var(--line);min-height:190px;display:flex;flex-direction:column;justify-content:center}
-.hero-card h1{font-size:32px;line-height:1.1;margin:0 0 10px;max-width:560px;text-shadow:0 5px 30px rgba(0,0,0,.6)}
-.hero-card p{max-width:540px;color:#d7e3f5;font-size:16px;line-height:1.45;margin:0 0 16px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* Bandeau de la derniere journee roulee : remplace l'ancien bloc d'accueil,
+   qui occupait le meilleur emplacement pour trois lignes de texte. */
+.day-band{
+  display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-bottom:16px;padding:18px 22px;
+  border:1px solid rgba(62,230,111,.22);border-radius:18px;
+  background:linear-gradient(135deg, rgba(14,42,36,.92), rgba(3,17,32,.88) 55%)
+}
+.day-band-kicker{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);font-weight:700}
+.day-band-day{font-size:26px;font-weight:800;margin-top:3px;line-height:1.1}
+.day-band-meta{color:var(--muted);font-size:14px;margin-top:5px}
+.day-band-when .mini-button{display:inline-block;margin-top:10px}
+.day-band-best{border-left:1px solid var(--line);padding-left:26px}
+.day-band-lab{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.day-band-val{font-size:36px;font-weight:800;color:var(--green);line-height:1.05;font-variant-numeric:tabular-nums}
+.day-band-who{font-size:14px;color:#d7e6ef;margin-top:2px}
+.day-band-pod{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
+.day-band-pod>div{
+  display:flex;flex-direction:column;gap:2px;min-width:118px;padding:9px 13px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px
+}
+.day-band-pod .rank{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.day-band-pod .who{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day-band-pod .time{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.day-band-pod .first{border-color:rgba(255,210,63,.4)}
+.day-band-pod .first .time{color:var(--gold)}
 .btn-primary,.btn-secondary,button{
   border:1px solid rgba(255,255,255,.18);color:#fbfdff;border-radius:12px;padding:11px 16px;font-weight:850;text-decoration:none;cursor:pointer;text-shadow:0 1px 1px rgba(0,0,0,.35);background:rgba(8,28,58,.92)
 }
@@ -470,7 +491,7 @@ body.theme-warm .btn-primary{
   box-shadow:0 12px 30px rgba(255,159,49,.28),0 6px 22px rgba(217,119,22,.18);
 }
 body.theme-warm .card{background:linear-gradient(180deg,rgba(54,30,12,.86),rgba(22,12,7,.84))}
-body.theme-warm .hero-card{background:linear-gradient(105deg,rgba(92,48,13,.76),rgba(24,13,7,.88))}
+body.theme-warm .day-band{background:linear-gradient(135deg,rgba(92,48,13,.76),rgba(24,13,7,.88))}
 body.theme-warm .kpi{background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,122,36,.07));border-color:rgba(255,185,92,.18)}
 body.theme-warm .kpi-icon{background:linear-gradient(135deg,rgba(255,210,63,.24),rgba(255,86,32,.18))}
 body.theme-warm .mini-button,
@@ -495,7 +516,7 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   .sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line)}
   .side-nav{flex-direction:row;flex-wrap:wrap}
   .sidebar-footer{display:none}
-  .hero-dashboard,.dashboard-grid,.pilot-hero{grid-template-columns:1fr}
+  .dashboard-grid,.pilot-hero{grid-template-columns:1fr}
   .brand{margin-bottom:12px}
 }
 
@@ -509,8 +530,10 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   .side-nav .nav-link{width:auto;min-width:88px;padding:10px 9px;font-size:12px;justify-content:center;text-align:center;flex-direction:column;gap:4px;flex:0 0 auto}
   .side-nav .nav-link span{font-size:11px;white-space:normal}
   .admin-nav{grid-template-columns:repeat(2,1fr)}
-  .hero-card{padding:18px;min-height:0}
-  .hero-card h1{font-size:26px}.hero-card p{font-size:14px}
+  .day-band{padding:16px;gap:16px}
+  .day-band-best{border-left:0;padding-left:0}
+  .day-band-pod{margin-left:0;width:100%}
+  .day-band-pod>div{flex:1;min-width:0}
   .kpi-grid,.grid{grid-template-columns:1fr 1fr;gap:10px}
   .club-today-hero{align-items:stretch;flex-direction:column}
   .club-record-hero{align-items:stretch;flex-direction:column}
@@ -1697,4 +1720,53 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   opacity:.25;
   transform:translateX(14px);
   transition:opacity .12s ease, transform .12s ease;
+}
+
+/* ===== Barre de navigation du bas (telephones et tablettes) =====
+   Le menu occupait la totalite du premier ecran : onze paves, puis la
+   recherche et les reglages, avant la moindre donnee. Les cinq pages les
+   plus consultees restent visibles en bas, les autres passent sous "Plus".
+   La coupure est celle a laquelle .app-shell perd sa colonne de gauche :
+   en dessous, le menu s'etalait sur toute la largeur et repoussait le
+   contenu d'un ecran entier. Les !important repondent a
+   mrcp_v66_premium.css, qui force nav{display:grid} sous 900px. */
+@media(max-width:1320px){
+  .sidebar{
+    position:fixed!important;left:0;right:0;bottom:0;top:auto;height:auto;z-index:60;
+    padding:0;border:0;border-top:1px solid var(--line);border-right:0;
+    background:linear-gradient(180deg,rgba(3,26,36,.97),rgba(2,12,22,.99))
+  }
+  .brand,.sidebar-footer,.side-nav .nav-group,.admin-nav{display:none}
+  .side-nav{display:flex!important;flex-direction:row;flex-wrap:nowrap;gap:0;overflow:visible;padding:0}
+  .side-nav .nav-link{
+    flex:1;min-width:0;flex-direction:column;gap:3px;justify-content:center;text-align:center;
+    border-radius:0;box-shadow:none;background:none;
+    font-size:17px!important;padding:8px 2px calc(8px + env(safe-area-inset-bottom))!important
+  }
+  .side-nav .nav-link span{font-size:10px!important;font-weight:600;white-space:nowrap}
+  .side-nav .nav-link.active{background:none;color:var(--green);box-shadow:none}
+  .side-nav .nav-link:not([data-primary]):not(.nav-more){display:none}
+  .nav-more{display:flex!important}
+  .main-area{padding-bottom:84px}
+
+  /* "Plus" ouvre le menu complet en plein ecran */
+  .sidebar.nav-open{top:0;height:100%;overflow:auto;padding:14px 12px}
+  .sidebar.nav-open .brand{display:block}
+  .sidebar.nav-open .side-nav{flex-direction:column;gap:3px}
+  .sidebar.nav-open .side-nav .nav-group{display:block}
+  .sidebar.nav-open .side-nav .nav-link,
+  .sidebar.nav-open .admin-nav .nav-link{
+    flex:none;flex-direction:row;justify-content:flex-start;text-align:left;
+    border-radius:10px;font-size:15px!important;padding:11px 13px!important
+  }
+  .sidebar.nav-open .side-nav .nav-link span,
+  .sidebar.nav-open .admin-nav .nav-link span{font-size:15px!important}
+  .sidebar.nav-open .side-nav .nav-link:not([data-primary]):not(.nav-more){display:flex}
+  .sidebar.nav-open .side-nav .nav-link.active{background:rgba(62,230,111,.13);box-shadow:inset 2px 0 0 var(--green)}
+  .sidebar.nav-open .admin-nav{display:flex;flex-direction:column}
+}
+
+/* Les pastilles flottantes recouvraient le bouton "Plus" de la barre du bas. */
+@media(max-width:1320px){
+  .floating-link{bottom:calc(86px + env(safe-area-inset-bottom))!important}
 }

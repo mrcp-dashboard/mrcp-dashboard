@@ -155,4 +155,12 @@ async function init(){
   }catch(e){showError('Erreur de chargement',e);}
 }
 window.addEventListener('hashchange',router);
+// Bouton "Plus" de la barre du bas : deplie le menu complet (styles_v2.css).
+(function(){
+  var more=document.getElementById('navMore'), sb=document.querySelector('.sidebar');
+  if(!more||!sb)return;
+  more.addEventListener('click',function(){
+    more.setAttribute('aria-expanded',sb.classList.toggle('nav-open')?'true':'false');
+  });
+})();
 init();
