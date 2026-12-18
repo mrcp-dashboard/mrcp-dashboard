@@ -1790,7 +1790,10 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   .sidebar-v2.nav-open .admin-nav{display:flex;flex-direction:column}
 }
 
-/* Les pastilles flottantes recouvraient le bouton "Plus" de la barre du bas. */
+/* Pastilles flottantes (TV Paddock, Health Check) masquees des que la barre du
+   bas apparait : elles suivaient le defilement et recouvraient en permanence
+   une partie du contenu. Ce sont des outils d'ecran large, elles restent
+   disponibles sur le PC du club. */
 @media(max-width:1320px){
-  .floating-link{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+  .floating-link{display:none!important}
 }
