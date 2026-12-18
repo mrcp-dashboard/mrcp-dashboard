@@ -76,13 +76,11 @@ function setupPwa(){
   if(window.navigator&&window.navigator.standalone)standalone=true;
   if(installBtn&&standalone)installBtn.classList.add('hidden');
   if('serviceWorker' in navigator){
-    var refreshing=false;
-    navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(refreshing)return;
-      refreshing=true;
-      location.reload();
-    });
-    navigator.serviceWorker.register('sw.js?v=20261028-modules1').then(function(reg){
+    // Pas de location.reload() sur controllerchange : la page affichee vient
+    // deja du reseau (sw.js sert le HTML, le JS et le CSS reseau-d'abord), et
+    // ce rechargement repartait sur la copie HTTP du navigateur - GitHub Pages
+    // renvoie max-age=600 - donc sur l'ANCIENNE page, une seconde apres.
+    navigator.serviceWorker.register('sw.js?v=20261218-relook1').then(function(reg){
       if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'});
       reg.addEventListener('updatefound',function(){
         var worker=reg.installing;
