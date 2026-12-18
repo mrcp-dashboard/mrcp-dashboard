@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mrcp-dashboard-v2026-12-18-relook-3';
+const CACHE_NAME = 'mrcp-dashboard-v2026-12-18-relook-4';
 
 const ASSETS = [
   './index_v2.html',

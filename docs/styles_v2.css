@@ -1747,15 +1747,27 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   .sidebar-v2 .sidebar-footer,
   .sidebar-v2 .nav-group,
   .sidebar-v2 .admin-nav{display:none}
-  /* :not(.admin-nav) : le menu admin porte lui aussi la classe side-nav, et ce
-     display:flex!important passait devant .hidden, qui le masque aux visiteurs. */
-  .sidebar-v2 .side-nav:not(.admin-nav){display:flex!important;flex-direction:row;flex-wrap:nowrap;gap:0;overflow:visible;padding:0}
+  /* Grille de 5 colonnes egales plutot qu'une rangee flex : minmax(0,1fr) ne
+     peut pas deborder, quelle que soit la largeur de l'ecran. Le gap et les
+     colonnes sont en !important parce que mrcp_v66_premium.css impose
+     nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px!important} :
+     ses 10px d'ecart poussaient les derniers liens hors de l'ecran.
+     :not(.admin-nav) : le menu admin porte lui aussi la classe side-nav, et un
+     display force passait devant .hidden, qui le masque aux visiteurs. */
+  .sidebar-v2 .side-nav:not(.admin-nav){
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:0!important;padding:0!important;overflow:hidden
+  }
   .sidebar-v2 .side-nav .nav-link{
-    flex:1;min-width:0;flex-direction:column;gap:3px;justify-content:center;text-align:center;
+    width:auto!important;min-width:0;overflow:hidden;
+    display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;text-align:center;
     border-radius:0;box-shadow:none;background:none;
     font-size:17px!important;padding:8px 2px calc(8px + env(safe-area-inset-bottom))!important
   }
-  .sidebar-v2 .side-nav .nav-link span{font-size:10px!important;font-weight:600;white-space:nowrap}
+  .sidebar-v2 .side-nav .nav-link span{
+    font-size:10px!important;font-weight:600;white-space:nowrap;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis
+  }
   .sidebar-v2 .side-nav .nav-link.active{background:none;color:var(--green);box-shadow:none}
   .sidebar-v2 .side-nav .nav-link:not([data-primary]):not(.nav-more){display:none}
   .sidebar-v2 .nav-more{display:flex!important}
@@ -1764,11 +1776,11 @@ body.theme-warm .podium-profile{background:linear-gradient(180deg,rgba(255,210,6
   /* "Plus" ouvre le menu complet en plein ecran */
   .sidebar-v2.nav-open{top:0;height:100%;overflow:auto;padding:14px 12px}
   .sidebar-v2.nav-open .brand{display:block}
-  .sidebar-v2.nav-open .side-nav{flex-direction:column;gap:3px}
+  .sidebar-v2.nav-open .side-nav{grid-template-columns:minmax(0,1fr)!important;gap:3px!important}
   .sidebar-v2.nav-open .nav-group{display:block}
   .sidebar-v2.nav-open .side-nav .nav-link,
   .sidebar-v2.nav-open .admin-nav .nav-link{
-    flex:none;flex-direction:row;justify-content:flex-start;text-align:left;
+    flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;
     border-radius:10px;font-size:15px!important;padding:11px 13px!important
   }
   .sidebar-v2.nav-open .side-nav .nav-link span,
