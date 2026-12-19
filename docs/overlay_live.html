@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>MRCP overlay</title>
+<style>
+html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#fff}
+#box{width:325px;height:147px;background:rgba(10,14,20,.82);border-left:3px solid #2ecc40;box-sizing:border-box;font-size:12px}
+#hd{display:flex;justify-content:space-between;align-items:center;height:21px;padding:0 6px;background:rgba(46,204,64,.25);font-weight:700;font-size:11px;letter-spacing:.5px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:9px;color:#9aa;font-weight:600;text-align:right;padding:1px 4px}
+td{padding:0 4px;height:19px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th:nth-child(2),td:nth-child(2){text-align:left}
+td:first-child{color:#2ecc40;font-weight:700}
+tr.new td{animation:fl 1.2s}@keyframes fl{from{background:rgba(46,204,64,.5)}to{background:transparent}}
+.pb{color:#c77dff;font-weight:700}
+#msg{padding:30px 0;text-align:center;color:#9aa}
+</style></head><body>
+<div id="box"><div id="hd"><span>MRCP LIVE</span><span id="info"></span></div>
+<table><colgroup><col style="width:20px"><col><col style="width:28px"><col style="width:50px"><col style="width:50px"><col style="width:50px"></colgroup>
+<thead><tr><th>P</th><th>Pilote</th><th>T</th><th>Dern.</th><th>Meil.</th><th>Moy.</th></tr></thead>
+<tbody id="tb"></tbody></table><div id="msg" hidden>Piste calme</div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const SRC=q.get('src')||'live_decoder_state.json';
+const ACTIVE_S=+(q.get('active')||180), MAX=+(q.get('rows')||5);
+const prev={}, tb=document.getElementById('tb'), info=document.getElementById('info'), msg=document.getElementById('msg');
+const t=v=>v==null?'–':(+v).toFixed(2);
+const nm=n=>{const p=String(n||'?').trim().split(/\s+/);return p.length>1?p[0][0]+'. '+p.slice(1).join(' '):p[0]};
+async function tick(){
+  try{
+    const d=await (await fetch(SRC+'?t='+Date.now(),{cache:'no-store'})).json();
+    const now=Date.now();
+    const rows=(d.ranking||[]).filter(p=>p.last_seen_at&&now-Date.parse(p.last_seen_at)<ACTIVE_S*1000).slice(0,MAX);
+    info.textContent=(d.connected===false?'⚠ décodeur ':'')+(rows.length?rows.length+' en piste':'');
+    msg.hidden=rows.length>0;
+    tb.innerHTML=rows.map((p,i)=>{
+      const isNew=prev[p.transponder]!=null&&p.laps>prev[p.transponder];
+      prev[p.transponder]=p.laps;
+      const pb=p.laps>1&&p.last_lap!=null&&p.last_lap===p.best_lap;
+      return `<tr class="${isNew?'new':''}"><td>${i+1}</td><td>${nm(p.pilot)}</td><td>${p.laps}</td>`+
+             `<td class="${pb?'pb':''}">${t(p.last_lap)}</td><td>${t(p.best_lap)}</td><td>${t(p.avg_lap)}</td></tr>`;
+    }).join('');
+  }catch(e){info.textContent='⚠ hors ligne';}
+}
+tick();setInterval(tick,1000);
+</script></body></html>
