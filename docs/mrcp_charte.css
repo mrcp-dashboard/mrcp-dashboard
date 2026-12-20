@@ -138,7 +138,7 @@ body.theme-charte .pill{
   background:#fff;border:1px solid var(--gris-ligne);color:var(--text);border-radius:3px;
 }
 body.theme-charte .btn-primary,body.theme-charte .pill-button,
-body.theme-charte .mini-button,body.theme-charte .goal-pill{
+body.theme-charte .mini-button{
   background:linear-gradient(90deg,var(--vert),var(--vert-fonce));color:#fff;border:0;
   border-radius:3px;font-weight:700;
 }
@@ -223,7 +223,7 @@ body.theme-charte .main-area::after{
    ============================================================ */
 body.theme-charte th,
 body.theme-charte .btn-primary,body.theme-charte .pill-button,
-body.theme-charte .mini-button,body.theme-charte .goal-pill,
+body.theme-charte .mini-button,
 body.theme-charte .rythme-fill,body.theme-charte .compare-bar-fill,
 body.theme-charte .rythme-top .rythme-fill,
 body.theme-charte .step.first{
@@ -292,3 +292,41 @@ body.theme-charte .pilot-profile-btn-v53{
   body.theme-charte .kpi-label,body.theme-charte .kpi-sub{letter-spacing:.2px;font-size:9.5px;white-space:normal;overflow-wrap:anywhere}
   body.theme-charte .kpi-value{font-size:24px}
 }
+
+/* ---- Fiche pilote (page "Mes chronos") ----
+   styles_v2.css force color:#fff!important sur .share-row .btn-secondary,
+   #changePilot et quelques autres : il faut !important pour le reprendre,
+   sinon le texte reste blanc sur le fond blanc de la charte. */
+body.theme-charte .btn-secondary,
+body.theme-charte .share-row .btn-secondary,
+body.theme-charte #changePilot{
+  background:#fff!important;border:1px solid var(--noir)!important;
+  color:var(--noir)!important;border-radius:3px;
+}
+body.theme-charte .share-row .btn-primary{color:#fff!important}
+
+/* .goal-pill est une tuile de statistique, pas un bouton : meme traitement
+   que les chiffres cles, filet vert a gauche sur fond blanc. */
+body.theme-charte .goal-pill{
+  background:#fff!important;border:1px solid var(--gris-ligne);border-radius:4px;
+  color:var(--text)!important;position:relative;overflow:hidden;padding-left:14px;
+}
+body.theme-charte .goal-pill::after{
+  content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--vert);
+}
+body.theme-charte .goal-pill *{color:var(--text)!important}
+body.theme-charte .goal-pill .small,
+body.theme-charte .goal-pill small{
+  color:var(--muted)!important;text-transform:uppercase;letter-spacing:.8px;font-size:10px;
+}
+
+/* ---- Live timing : l'apercu imite un ecran de chronometrage ----
+   On l'assume en bandeau noir (charte) plutot que de l'eclaircir : le
+   vert vif #8DD45A y est justement prevu pour les mots forts sur noir. */
+body.theme-charte .live-teaser-screen{
+  background:var(--noir)!important;border:1px solid var(--noir);border-radius:4px;
+}
+body.theme-charte .live-teaser-screen *{color:#fff}
+body.theme-charte .live-teaser-row{background:rgba(255,255,255,.08)}
+body.theme-charte .live-teaser-pulse,
+body.theme-charte .live-teaser-screen strong{color:var(--vert-vif)}

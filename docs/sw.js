@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mrcp-dashboard-v2026-12-20-charte-1';
+const CACHE_NAME = 'mrcp-dashboard-v2026-12-20-charte-2';
 
 const ASSETS = [
   './index_v2.html',
