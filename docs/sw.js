@@ -1,9 +1,10 @@
-const CACHE_NAME = 'mrcp-dashboard-v2026-12-18-nofloat-1';
+const CACHE_NAME = 'mrcp-dashboard-v2026-12-20-charte-1';
 
 const ASSETS = [
   './index_v2.html',
   './app_v2.js',
   './styles_v2.css',
+  './mrcp_charte.css',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

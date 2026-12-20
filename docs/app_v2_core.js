@@ -110,16 +110,18 @@ function setupDataFreshness(){
   freshnessTimer = setInterval(updateDataFreshness, 30000);
 }
 
+var THEMES = ['charte','green','warm'];
 function applyTheme(theme){
-  theme = theme === 'warm' ? 'warm' : 'green';
-  document.body.classList.toggle('theme-warm', theme === 'warm');
-  document.body.classList.toggle('theme-green', theme !== 'warm');
+  if(THEMES.indexOf(theme)<0) theme = 'charte';
+  THEMES.forEach(function(t){document.body.classList.toggle('theme-'+t, t===theme);});
   try{localStorage.setItem(THEME_KEY, theme);}catch(e){}
   var select=document.getElementById('themeSelect');if(select)select.value=theme;
 }
 function setupTheme(){
-  var theme='green';
-  try{theme=localStorage.getItem(THEME_KEY)||'green';}catch(e){}
+  // Defaut : la charte graphique du club. Les deux anciens themes restent
+  // dans le menu deroulant, donc le site d'avant est a un clic.
+  var theme='charte';
+  try{theme=localStorage.getItem(THEME_KEY)||'charte';}catch(e){}
   applyTheme(theme);
   var select=document.getElementById('themeSelect');
   if(select)select.onchange=function(){applyTheme(select.value);};

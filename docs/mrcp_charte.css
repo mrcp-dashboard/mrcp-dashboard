@@ -1,0 +1,294 @@
+/* ============================================================
+   THEME "CHARTE MRCP" - charte graphique du 27 novembre 2026
+   ------------------------------------------------------------
+   Charge en dernier, et entierement contenu dans body.theme-charte :
+   retirer la ligne <link> de index_v2.html suffit a revenir au site
+   d'avant, sans toucher a styles_v2.css.
+   Couleurs et polices reprises telles quelles du document de charte.
+   ============================================================ */
+
+body.theme-charte{
+  /* Palette de la charte */
+  --vert:#62AD3A; --vert-vif:#8DD45A; --vert-fonce:#3E7A22;
+  --noir:#0B0B0B; --vert-pale:#EEF7E8; --gris-ligne:#E3E5E2;
+
+  /* Variables existantes du site, remappees sur la charte */
+  --bg:#FFFFFF;
+  --panel:#FFFFFF;
+  --panel2:#FFFFFF;
+  --line:#E3E5E2;
+  --text:#1b1b1b;
+  --muted:#6b6f6a;
+  --blue:#62AD3A; --blue2:#3E7A22;
+  --cyan:#3E7A22;
+  --green:#62AD3A;
+  --gold:#62AD3A; --orange:#3E7A22; --purple:#0B0B0B;
+  --danger:#c0392b;
+}
+
+/* mrcp_v66_premium.css impose body{background:...!important} : il faut
+   !important ici aussi, la specificite departageant les deux. */
+body.theme-charte{
+  background:#FFFFFF!important;
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body.theme-charte::before{display:none!important}
+
+/* ---------- Typographie : Exo 2 Black Italique pour les titres ---------- */
+body.theme-charte h1,body.theme-charte h2,body.theme-charte h3,
+body.theme-charte .brand-main,body.theme-charte .kpi-value,
+body.theme-charte .nav-link,body.theme-charte .nav-group,
+body.theme-charte .day-band-val,body.theme-charte .day-band-day,
+body.theme-charte th,body.theme-charte .badge,body.theme-charte .pilot-badge,
+body.theme-charte .podium-block-title,body.theme-charte .podium-kicker,
+body.theme-charte .record-rank,body.theme-charte .compare-rank{
+  font-family:"Exo 2",Impact,sans-serif;font-weight:900;font-style:italic;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+body.theme-charte h1{font-size:28px;margin:0 0 4px}
+body.theme-charte h2{font-size:18px;display:flex;align-items:center;gap:0}
+/* Biseau vert devant chaque titre de section (charte). */
+body.theme-charte h2::before{
+  content:"";display:inline-block;width:26px;height:12px;margin-right:12px;flex:none;
+  background:linear-gradient(90deg,var(--vert),var(--vert-fonce));transform:skewX(-20deg);
+}
+
+/* ---------- Colonne de navigation : noire, logo sur bande blanche ---------- */
+body.theme-charte .sidebar{
+  background:var(--noir)!important;border-right:0;backdrop-filter:none;padding:0;
+}
+/* Le logo ne va jamais sur fond noir (charte) : bande blanche + barre verte. */
+body.theme-charte .brand{
+  margin:0;padding:14px 16px;background:#fff;
+  border-bottom:7px solid transparent;
+  border-image:linear-gradient(90deg,var(--vert),var(--vert-fonce)) 1;
+  background-image:url("mrcp-logo-bg.png");
+  background-repeat:no-repeat;background-position:center 58%;background-size:92% auto;
+  height:74px;box-sizing:content-box;
+}
+body.theme-charte .brand-main,body.theme-charte .brand-sub{visibility:hidden}
+body.theme-charte .side-nav{padding:12px 0}
+body.theme-charte .nav-group{
+  font-size:10px;letter-spacing:1.6px;color:#7d8578;margin:14px 18px 5px;font-weight:900;
+}
+body.theme-charte .nav-link{
+  color:#dfe3dd;background:none;border:0;border-radius:0;box-shadow:none;
+  font-size:13px;padding:9px 18px;
+}
+body.theme-charte .nav-link:hover{background:#171717;color:#fff}
+body.theme-charte .nav-link.active{
+  color:var(--vert-vif);background:#141714;box-shadow:inset 3px 0 0 var(--vert);
+}
+body.theme-charte .sidebar-footer{border-top:1px solid #1e1e1e;color:#6d726c}
+
+/* ---------- Barre du haut et cartes ---------- */
+body.theme-charte .topbar{background:none}
+body.theme-charte .card,
+body.theme-charte .pilot-social-card,
+body.theme-charte .compare-driver-card,
+body.theme-charte .club-record-box,
+body.theme-charte .pace-block,
+body.theme-charte .whatsapp-optin{
+  background:#fff;border:1px solid var(--gris-ligne);border-radius:4px;
+  box-shadow:none;backdrop-filter:none;
+}
+body.theme-charte .club-record-hero,
+body.theme-charte .club-today-hero,
+body.theme-charte .day-band{
+  background:var(--vert-pale);border:1px solid #d9e8cd;border-left:7px solid var(--vert);
+  border-radius:4px;box-shadow:none;
+}
+body.theme-charte .day-band-val,
+body.theme-charte .day-band-kicker{color:var(--vert-fonce)}
+body.theme-charte .day-band-lab,
+body.theme-charte .day-band-meta{color:var(--muted)}
+
+/* Chiffres cles : filet vert a gauche (charte : "barres, puces, accents"). */
+body.theme-charte .kpi,
+body.theme-charte .day-record-grid>div,
+body.theme-charte .pilot-social-grid>div,
+body.theme-charte .compare-card-stats div{
+  background:#fff;border:1px solid var(--gris-ligne);border-radius:4px;
+  position:relative;overflow:hidden;box-shadow:none;
+}
+body.theme-charte .kpi::after{
+  content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--vert);
+}
+body.theme-charte .kpi-icon{background:var(--vert-pale);border:1px solid #d9e8cd}
+body.theme-charte .kpi-label{color:var(--muted);text-transform:uppercase;letter-spacing:1.3px}
+body.theme-charte .kpi-value{color:var(--text)}
+
+/* ---------- Tableaux : en-tete vert, lignes alternees vert pale ---------- */
+body.theme-charte table{background:#fff;border:1px solid var(--gris-ligne)}
+body.theme-charte th{
+  background:linear-gradient(90deg,var(--vert),var(--vert-fonce));color:#fff;
+  border:0;font-size:11.5px;letter-spacing:1.2px;
+}
+body.theme-charte td{border-top:1px solid var(--gris-ligne);border-bottom:0;color:var(--text)}
+body.theme-charte tbody tr:nth-child(even){background:var(--vert-pale)}
+body.theme-charte tbody tr:hover{background:#f3f8ef}
+
+/* ---------- Champs et boutons ---------- */
+body.theme-charte input,body.theme-charte select,
+body.theme-charte textarea,body.theme-charte .theme-select{
+  background:#fff;border:1px solid var(--gris-ligne);color:var(--text);border-radius:3px;
+}
+body.theme-charte .pill{
+  background:#fff;border:1px solid var(--gris-ligne);color:var(--text);border-radius:3px;
+}
+body.theme-charte .btn-primary,body.theme-charte .pill-button,
+body.theme-charte .mini-button,body.theme-charte .goal-pill{
+  background:linear-gradient(90deg,var(--vert),var(--vert-fonce));color:#fff;border:0;
+  border-radius:3px;font-weight:700;
+}
+body.theme-charte .btn-secondary{background:#fff;border:1px solid var(--noir);color:var(--noir)}
+body.theme-charte .btn-good{background:var(--vert);color:#fff;border:0}
+body.theme-charte .btn-warn{background:#b8860b;color:#fff;border:0}
+body.theme-charte .btn-danger{background:var(--danger);color:#fff;border:0}
+body.theme-charte .badge,body.theme-charte .pilot-badge,
+body.theme-charte .podium-track-pill{
+  background:var(--noir)!important;color:#fff!important;border:0!important;border-radius:3px;
+  font-size:10.5px;letter-spacing:1px;
+}
+
+/* ---------- Podium : vert, noir, gris (la charte n'a pas d'or) ---------- */
+body.theme-charte .podium-arena{
+  background:var(--vert-pale);border:1px solid #d9e8cd;border-radius:4px;box-shadow:none;
+}
+body.theme-charte .podium-block-title,body.theme-charte .podium-kicker{
+  background:none;color:var(--vert-fonce);
+}
+body.theme-charte .step,body.theme-charte .podium-plinth{background:var(--gris-ligne)}
+body.theme-charte .step.first{background:linear-gradient(180deg,var(--vert),var(--vert-fonce))}
+body.theme-charte .step.second{background:var(--noir)}
+body.theme-charte .step.third{background:#9aa198}
+body.theme-charte .podium-rank-gold,body.theme-charte .record-rank,
+body.theme-charte .compare-rank{background:var(--vert);color:#fff;border:0}
+body.theme-charte .podium-profile{
+  background:var(--noir);color:#fff;border:0;border-radius:3px;
+}
+body.theme-charte .podium-cup,body.theme-charte .podium-logo-wrap{background:none}
+body.theme-charte .podium-gap,body.theme-charte .podium-meta span{
+  background:#fff;border:1px solid var(--gris-ligne);color:var(--text);
+}
+
+/* ---------- Divisions, barres de progression ---------- */
+body.theme-charte .division-A{background:var(--vert);color:#fff}
+body.theme-charte .division-B{background:var(--vert-fonce);color:#fff}
+body.theme-charte .division-C{background:var(--noir);color:#fff}
+body.theme-charte .rythme-track,body.theme-charte .compare-bar-track{background:var(--gris-ligne)}
+body.theme-charte .rythme-fill,body.theme-charte .compare-bar-fill,
+body.theme-charte .rythme-top .rythme-fill{
+  background:linear-gradient(90deg,var(--vert),var(--vert-fonce));
+}
+body.theme-charte .search-item:hover,body.theme-charte .search-item:focus,
+body.theme-charte .session-home-link:hover{background:var(--vert-pale)}
+body.theme-charte a{color:var(--vert-fonce)}
+body.theme-charte .muted,body.theme-charte .activity-sub{color:var(--muted)}
+
+/* ---------- Widgets V5.5 (mrcp_v55_widgets.css les pose en #111827) ---------- */
+body.theme-charte .mrcp-widget-card{
+  background:#fff;border:1px solid var(--gris-ligne);border-radius:4px;
+  color:var(--text);box-shadow:none;
+}
+body.theme-charte .mrcp-widget-title{color:var(--text)}
+body.theme-charte .mrcp-table th{color:#fff}
+body.theme-charte .mrcp-table td{color:var(--text)}
+
+/* ---------- Pied de page : bande damier (charte) ---------- */
+body.theme-charte .main-area::after{
+  content:"";display:block;height:16px;margin:26px -20px 0;
+  background-image:repeating-conic-gradient(var(--noir) 0 25%,#fff 0 50%);
+  background-size:14px 14px;
+}
+
+/* ---------- Telephone : barre du bas noire ---------- */
+@media(max-width:1320px){
+  body.theme-charte .sidebar-v2{
+    background:var(--noir)!important;border-top:3px solid var(--vert);
+  }
+  body.theme-charte .sidebar-v2 .side-nav .nav-link.active{
+    color:var(--vert-vif);background:none;box-shadow:none;
+  }
+  body.theme-charte .main-area::after{margin:26px -16px 0}
+}
+
+/* ============================================================
+   LISIBILITE
+   Le vert MRCP #62AD3A ne porte pas de texte blanc (contraste 2,7).
+   La charte reserve le vert fonce #3E7A22 au texte et aux fonds
+   portant du blanc (contraste 5,2) ; #62AD3A reste pour les barres,
+   filets et aplats sans texte.
+   ============================================================ */
+body.theme-charte th,
+body.theme-charte .btn-primary,body.theme-charte .pill-button,
+body.theme-charte .mini-button,body.theme-charte .goal-pill,
+body.theme-charte .rythme-fill,body.theme-charte .compare-bar-fill,
+body.theme-charte .rythme-top .rythme-fill,
+body.theme-charte .step.first{
+  background:linear-gradient(90deg,var(--vert-fonce),#2d5a18);
+}
+body.theme-charte .btn-good,
+body.theme-charte .podium-rank-gold,body.theme-charte .record-rank,
+body.theme-charte .compare-rank,body.theme-charte .division-A{
+  background:var(--vert-fonce);color:#fff;
+}
+body.theme-charte .step.first{background:linear-gradient(180deg,var(--vert-fonce),#2d5a18)}
+
+/* Textes restes clairs : ils etaient prevus pour un fond sombre. */
+body.theme-charte .activity-date,
+body.theme-charte .day-band-who,
+body.theme-charte .podium-driver,
+body.theme-charte .mrcp-record-value,
+body.theme-charte .medal,
+body.theme-charte .time,
+body.theme-charte .activity-main,
+body.theme-charte .session-sub,
+body.theme-charte .record-sub{color:var(--text)}
+body.theme-charte .activity-date{color:var(--muted);font-weight:600}
+body.theme-charte .mrcp-record-value,
+body.theme-charte .podium-driver{color:var(--vert-fonce);font-weight:700}
+
+/* La colonne de navigation reste sombre : son texte doit rester clair. */
+body.theme-charte .sidebar,body.theme-charte .sidebar strong,
+body.theme-charte .sidebar b,body.theme-charte .sidebar-footer,
+body.theme-charte .sidebar-footer *{color:#dfe3dd}
+body.theme-charte .sidebar-footer,
+body.theme-charte .sidebar .copyright-notice{color:#9aa198}
+/* Mention de bas de page : elle est dans la zone blanche, pas dans la colonne. */
+body.theme-charte .main-area>.copyright-notice{color:var(--muted)}
+
+/* Pastille "Profil" : bleue a l'origine, hors charte. */
+body.theme-charte .pilot-badge,
+body.theme-charte a.pilot-badge{background:var(--noir)!important;color:#fff!important}
+
+/* Titres de section : ne pas couper le titre quand un bouton suit. */
+body.theme-charte h2{flex-wrap:wrap}
+
+/* Les marches du podium restent des aplats sombres : leur texte reste blanc.
+   (La regle generale ci-dessus assombrit .podium-driver / .time, ce qui vaut
+   sur fond blanc mais pas ici.) */
+body.theme-charte .step,body.theme-charte .step *,
+body.theme-charte .step .podium-driver,body.theme-charte .step .time,
+body.theme-charte .step .medal{color:#fff!important}
+body.theme-charte .step.third{background:#6b6f6a}
+
+/* Derniers textes prevus pour un fond sombre (comparatif, records club). */
+body.theme-charte .compare-bar-value{color:var(--text)}
+body.theme-charte .club-record-box small,
+body.theme-charte .card small{color:var(--muted)}
+/* Le vert MRCP ne passe pas en texte : vert fonce (charte). */
+body.theme-charte .progress-gain{color:var(--vert-fonce);font-weight:700}
+
+/* Bouton "Profil" (pilot-profile-btn-v53, bleu #2563eb dans mrcp_v66_premium.css). */
+body.theme-charte .pilot-profile-btn-v53{
+  background:var(--noir)!important;color:#fff!important;border:0!important;
+  border-radius:3px!important;
+}
+
+/* Les libelles en majuscules espacees ne tiennent pas dans une carte etroite. */
+@media(max-width:1320px){
+  body.theme-charte .kpi-label,body.theme-charte .kpi-sub{letter-spacing:.2px;font-size:9.5px;white-space:normal;overflow-wrap:anywhere}
+  body.theme-charte .kpi-value{font-size:24px}
+}
