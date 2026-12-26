@@ -28,6 +28,8 @@ DOCS_DIR = Path(os.environ.get("MRCP_DOCS_DIR", Path(__file__).resolve().parent)
 STATE_FILE = Path(os.environ.get("MRCP_DECODER_STATE_FILE", DOCS_DIR / "live_decoder_state.json"))
 CORRECTIONS_FILE = Path(os.environ.get("MRCP_CORRECTIONS_FILE", DOCS_DIR / "corrections.json"))
 DAY_FILE = Path(os.environ.get("MRCP_DECODER_DAY_FILE", DOCS_DIR / "live_decoder_day.json"))
+# au-dela de ce silence (s), la connexion est consideree morte : on se reconnecte
+SILENCE_MAX = float(os.environ.get("MRCP_DECODER_SILENCE_MAX", "60"))
 PILOTS_FILE = Path(os.environ.get("MRCP_PILOTS_FILE", DOCS_DIR / "speedhive_pilots.json"))
 
 
@@ -278,10 +280,15 @@ def run_once(host: str, port: int, timeout: float, track: str, min_lap_seconds: 
     with socket.create_connection((host, port), timeout=timeout) as sock:
         sock.settimeout(timeout)
         atomic_write_json(output, state.payload(connected=True, message="connecte"))
+        last_data = time.monotonic()
         while True:
             try:
                 chunk = sock.recv(4096)
+                last_data = time.monotonic()
             except socket.timeout:
+                if time.monotonic() - last_data > SILENCE_MAX:
+                    atomic_write_json(output, state.payload(connected=False, message="decodeur muet, reconnexion"))
+                    return 1
                 atomic_write_json(output, state.payload(connected=True, message="attente passages"))
                 continue
             if not chunk:
