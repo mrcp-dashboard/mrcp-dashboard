@@ -1,42 +1,54 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>MRCP overlay</title>
 <style>
 html,body{margin:0;background:transparent;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:#fff}
-#box{width:325px;height:147px;background:rgba(10,14,20,.82);border-left:3px solid #2ecc40;box-sizing:border-box;font-size:12px}
+#box{width:325px;height:147px;background:rgba(10,14,20,.82);border-left:3px solid #2ecc40;box-sizing:border-box;font-size:13px}
 #hd{display:flex;justify-content:space-between;align-items:center;height:21px;padding:0 6px;background:rgba(46,204,64,.25);font-weight:700;font-size:11px;letter-spacing:.5px}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font-size:9px;color:#9aa;font-weight:600;text-align:right;padding:1px 4px}
-td{padding:0 4px;height:19px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th{font-size:9px;color:#9aa;font-weight:600;text-align:right;padding:1px 5px}
+td{padding:0 5px;height:20px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 th:nth-child(2),td:nth-child(2){text-align:left}
 td:first-child{color:#2ecc40;font-weight:700}
-tr.new td{animation:fl 1.2s}@keyframes fl{from{background:rgba(46,204,64,.5)}to{background:transparent}}
+tbody{transition:opacity .3s}tbody.fade{opacity:0}
+tr.pass td{animation:fl 1.5s ease-out}
+@keyframes fl{0%{background:rgba(46,204,64,.85);color:#000}100%{background:transparent}}
 .pb{color:#c77dff;font-weight:700}
 #msg{padding:30px 0;text-align:center;color:#9aa}
 </style></head><body>
 <div id="box"><div id="hd"><span>MRCP LIVE</span><span id="info"></span></div>
-<table><colgroup><col style="width:20px"><col><col style="width:28px"><col style="width:50px"><col style="width:50px"><col style="width:50px"></colgroup>
-<thead><tr><th>P</th><th>Pilote</th><th>T</th><th>Dern.</th><th>Meil.</th><th>Moy.</th></tr></thead>
-<tbody id="tb"></tbody></table><div id="msg" hidden>Piste calme</div></div>
+<table><colgroup><col style="width:22px"><col><col style="width:34px"><col style="width:58px"><col style="width:58px"></colgroup>
+<thead><tr><th>P</th><th>Pilote</th><th>Tours</th><th>Actuel</th><th>Meilleur</th></tr></thead>
+<tbody id="tb"></tbody></table><div id="msg" hidden>Aucun roulage aujourd'hui</div></div>
 <script>
 const q=new URLSearchParams(location.search);
 const SRC=q.get('src')||'live_decoder_state.json';
-const ACTIVE_S=+(q.get('active')||180), MAX=+(q.get('rows')||5);
-const prev={}, tb=document.getElementById('tb'), info=document.getElementById('info'), msg=document.getElementById('msg');
+const PER=+(q.get('rows')||5), PAGE_S=+(q.get('page')||5);
+const seen={}, tb=document.getElementById('tb'), info=document.getElementById('info'), msg=document.getElementById('msg');
+let page=0, lastFlip=Date.now(), data=[];
 const t=v=>v==null?'–':(+v).toFixed(2);
 const nm=n=>{const p=String(n||'?').trim().split(/\s+/);return p.length>1?p[0][0]+'. '+p.slice(1).join(' '):p[0]};
+function render(passed){
+  const pages=Math.max(1,Math.ceil(data.length/PER)); if(page>=pages)page=0;
+  const rows=data.slice(page*PER,page*PER+PER);
+  msg.hidden=data.length>0;
+  info.textContent=data.length?data.length+' pilote'+(data.length>1?'s':'')+(pages>1?' · '+(page+1)+'/'+pages:''):'';
+  tb.innerHTML=rows.map(p=>{
+    const pb=p.laps>1&&p.last_lap!=null&&p.last_lap===p.best_lap;
+    return `<tr class="${passed.has(p.transponder)?'pass':''}"><td>${p.position}</td><td>${nm(p.pilot)}</td><td>${p.laps}</td>`+
+           `<td class="${pb?'pb':''}">${t(p.last_lap)}</td><td>${t(p.best_lap)}</td></tr>`;
+  }).join('');
+}
 async function tick(){
   try{
     const d=await (await fetch(SRC+'?t='+Date.now(),{cache:'no-store'})).json();
-    const now=Date.now();
-    const rows=(d.ranking||[]).filter(p=>p.last_seen_at&&now-Date.parse(p.last_seen_at)<ACTIVE_S*1000).slice(0,MAX);
-    info.textContent=(d.connected===false?'⚠ décodeur ':'')+(rows.length?rows.length+' en piste':'');
-    msg.hidden=rows.length>0;
-    tb.innerHTML=rows.map((p,i)=>{
-      const isNew=prev[p.transponder]!=null&&p.laps>prev[p.transponder];
-      prev[p.transponder]=p.laps;
-      const pb=p.laps>1&&p.last_lap!=null&&p.last_lap===p.best_lap;
-      return `<tr class="${isNew?'new':''}"><td>${i+1}</td><td>${nm(p.pilot)}</td><td>${p.laps}</td>`+
-             `<td class="${pb?'pb':''}">${t(p.last_lap)}</td><td>${t(p.best_lap)}</td><td>${t(p.avg_lap)}</td></tr>`;
-    }).join('');
+    data=d.ranking||[];
+    const passed=new Set();
+    for(const p of data){ if(seen[p.transponder]!==undefined&&seen[p.transponder]!==p.last_seen_at)passed.add(p.transponder); seen[p.transponder]=p.last_seen_at; }
+    const pages=Math.ceil(data.length/PER);
+    if(pages>1&&Date.now()-lastFlip>=PAGE_S*1000){
+      lastFlip=Date.now(); tb.classList.add('fade');
+      setTimeout(()=>{page=(page+1)%pages;render(new Set());tb.classList.remove('fade');},300);
+    } else render(passed);
+    if(d.connected===false)info.textContent='⚠ décodeur';
   }catch(e){info.textContent='⚠ hors ligne';}
 }
 tick();setInterval(tick,1000);

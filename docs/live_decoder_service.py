@@ -27,6 +27,7 @@ from live_decoder_test import P3ParseError, parse_record, split_records
 DOCS_DIR = Path(os.environ.get("MRCP_DOCS_DIR", Path(__file__).resolve().parent))
 STATE_FILE = Path(os.environ.get("MRCP_DECODER_STATE_FILE", DOCS_DIR / "live_decoder_state.json"))
 CORRECTIONS_FILE = Path(os.environ.get("MRCP_CORRECTIONS_FILE", DOCS_DIR / "corrections.json"))
+DAY_FILE = Path(os.environ.get("MRCP_DECODER_DAY_FILE", DOCS_DIR / "live_decoder_day.json"))
 PILOTS_FILE = Path(os.environ.get("MRCP_PILOTS_FILE", DOCS_DIR / "speedhive_pilots.json"))
 
 
@@ -39,7 +40,8 @@ def local_now() -> str:
 
 
 def local_date() -> str:
-    return dt.date.today().isoformat()
+    # journee de comptage : bascule a 23h
+    return (dt.datetime.now() + dt.timedelta(hours=1)).date().isoformat()
 
 
 def normalize_transponder(value: Any) -> str:
@@ -118,6 +120,28 @@ class LiveState:
         self.pilot_map = load_pilot_map()
         self._last_corrections_mtime = CORRECTIONS_FILE.stat().st_mtime if CORRECTIONS_FILE.exists() else None
         self._last_pilots_mtime = PILOTS_FILE.stat().st_mtime if PILOTS_FILE.exists() else None
+        self.restore_day()
+
+    def restore_day(self) -> None:
+        try:
+            old = json.loads(DAY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            return
+        if old.get("session_date") != self.session_date:
+            return
+        for tr, p in (old.get("pilots") or {}).items():
+            p["_last_seen_monotonic"] = None
+            self.pilots[tr] = p
+        self.passings_count = int(old.get("passings_count") or 0)
+        self.latest_passing = old.get("latest_passing")
+
+    def save_day(self) -> None:
+        try:
+            pilots = {tr: {k: v for k, v in p.items() if k != "_last_seen_monotonic"} for tr, p in self.pilots.items()}
+            atomic_write_json(DAY_FILE, {"session_date": self.session_date, "passings_count": self.passings_count,
+                                         "latest_passing": self.latest_passing, "pilots": pilots})
+        except Exception as exc:
+            print("save_day:", exc, file=sys.stderr)
 
     def reset_if_new_day(self) -> bool:
         current = local_date()
@@ -127,6 +151,7 @@ class LiveState:
         self.pilots.clear()
         self.latest_passing = None
         self.passings_count = 0
+        self.save_day()
         return True
 
     def refresh_pilot_map_if_needed(self) -> None:
@@ -141,6 +166,7 @@ class LiveState:
         return self.pilot_map.get(transponder) or f"Inconnu #{transponder}"
 
     def handle_status(self, fields: Dict[str, int]) -> None:
+        self.reset_if_new_day()
         self.reset_if_new_day()
         self.decoder = {
             "decoder_id": fields.get("decoder_id"),
@@ -208,6 +234,7 @@ class LiveState:
             "flags": fields.get("flags"),
             "seen_at": now_iso,
         }
+        self.save_day()
 
     def payload(self, connected: bool = True, message: str = "ok") -> Dict[str, Any]:
         rows = []

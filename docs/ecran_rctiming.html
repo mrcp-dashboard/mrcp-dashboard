@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>MRCP - Course</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"DejaVu Sans",Arial,sans-serif;overflow:hidden}
+#hd{display:flex;justify-content:space-between;align-items:center;height:12vh;padding:0 2vw;border-bottom:.4vh solid #2ecc40}
+#grp{font-size:4vh;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:65vw}
+#st{font-size:2.6vh;color:#9aa}
+#clk{font-size:7vh;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:2.4vh;color:#888;font-weight:400;text-align:right;padding:.6vh 1vw}
+td{text-align:right;padding:0 1vw;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #222}
+th:nth-child(3),td:nth-child(3){text-align:left}
+td:first-child{color:#2ecc40;font-weight:700}
+tr.pass td{background:#145a14}
+.pb{color:#c77dff;font-weight:700}
+.wait{color:#666}
+#msg{position:absolute;top:45vh;width:100%;text-align:center;font-size:5vh;color:#666}
+</style></head><body>
+<div id="hd"><div><div id="grp">MRCP</div><div id="st"></div></div><div id="clk"></div></div>
+<table><colgroup><col style="width:7%"><col style="width:7%"><col><col style="width:9%"><col style="width:13%"><col style="width:13%"><col style="width:12%"></colgroup>
+<thead><tr><th>Pos</th><th>N°</th><th>Pilote</th><th>Tours</th><th>Dernier</th><th>Meilleur</th><th>Écart</th></tr></thead>
+<tbody id="tb"></tbody></table>
+<div id="msg" hidden></div>
+<script>
+const SRC = 'rctiming_state.json';
+const tb = document.getElementById('tb'), grp = document.getElementById('grp'),
+      st = document.getElementById('st'), clk = document.getElementById('clk'), msg = document.getElementById('msg');
+const prevLaps = {};
+const ms = v => v ? (v / 1000).toFixed(3) : '–';
+const hms = s => { s = Math.max(0, s|0); const h = s/3600|0, m = (s%3600)/60|0, x = s%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0'); };
+const gap = g => { if (!g || g === '0.000') return ''; if (g[0] === '+') return g;
+  const n = parseInt(g, 10); return isNaN(n) ? g : n + ' T'; };
+async function tick() {
+  let d;
+  try { d = await (await fetch(SRC + '?t=' + Date.now(), {cache: 'no-store'})).json(); }
+  catch (e) { msg.textContent = 'Serveur injoignable'; msg.hidden = false; return; }
+  grp.textContent = (d.section || 'MRCP') + (d.group_name ? ' · ' + d.group_name : '') + (d.heat ? ' · Manche ' + d.heat : '');
+  st.textContent = d.connected ? (d.state_label || '') : 'RCTiming déconnecté';
+  clk.textContent = (d.state === 2 && d.countdown > 0) ? 'Départ ' + d.countdown : hms(d.clock ? d.clock.remaining : 0);
+  const rows = d.ranking || [];
+  msg.hidden = rows.length > 0; msg.textContent = 'En attente de la prochaine manche';
+  const h = Math.min(8, 80 / Math.max(rows.length, 6));
+  tb.innerHTML = rows.map(r => {
+    const key = r.num + '|' + r.name;
+    const passed = prevLaps[key] !== undefined && r.laps > prevLaps[key];
+    prevLaps[key] = r.laps;
+    const pb = r.laps > 1 && r.last_ms && r.last_ms === r.best_ms;
+    return `<tr class="${passed ? 'pass' : ''}${r.started ? '' : ' wait'}" style="height:${h}vh;font-size:${h * .55}vh">` +
+      `<td>${r.pos ?? ''}</td><td>${r.num}</td><td>${r.name}</td><td>${r.laps}</td>` +
+      `<td class="${pb ? 'pb' : ''}">${ms(r.last_ms)}</td><td>${ms(r.best_ms)}</td><td>${gap(r.gap_leader)}</td></tr>`;
+  }).join('');
+  setTimeout(() => tb.querySelectorAll('tr.pass').forEach(t => t.classList.remove('pass')), 700);
+}
+tick(); setInterval(tick, 1000);
+</script></body></html>
